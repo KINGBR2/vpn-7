@@ -1,32 +1,30 @@
 # VPN ;7
 
-Aplicativo iOS em desenvolvimento, com identidade visual preta e roxa neon.
-
-## Objetivo
-- Interface nativa para iPhone.
-- Preparar uma integração VPN legítima para iOS.
-- DNS com filtros de privacidade e anúncios compatíveis.
-- Exibir claramente o estado real da conexão.
+Painel web responsivo (PWA-ready) com identidade visual preta e roxa neon, pensado para uso no iPhone.
 
 ## Estado atual
-Esta primeira etapa contém somente a interface SwiftUI (protótipo). **Ainda não cria um túnel VPN, não bloqueia anúncios e não conecta a servidores.**
+A versão web inicial está em `index.html` e inclui navegação, seleção visual de localização e controles demonstrativos de privacidade.
 
-Uma VPN nativa no iOS exige um projeto Xcode em macOS, assinatura de desenvolvimento e as permissões/entitlements de Network Extension da Apple. O desenvolvimento pelo iPhone pode editar os arquivos no GitHub, mas não consegue, sozinho, compilar e assinar esse aplicativo nativo.
+**Importante:** este protótipo ainda não estabelece um túnel VPN, não altera o DNS do aparelho, não filtra tráfego e não bloqueia anúncios. Os controles e localizações são apenas demonstrações da interface. Não exibe uma conexão falsa.
 
-## Estrutura
-- `ios/VPN7/VPN7App.swift` — ponto de entrada.
-- `ios/VPN7/ContentView.swift` — tela inicial.
-- `ios/VPN7/Theme.swift` — cores e estilo.
-
-## Segurança e transparência
-Não use servidores públicos desconhecidos para tráfego privado. Antes de oferecer servidores, será necessário escolher provedores confiáveis, verificar políticas de privacidade e configurar corretamente o protocolo. Não armazenar chaves privadas ou credenciais no repositório.
+## Publicar como site
+O repositório pode ser publicado como site estático no Render:
+- Tipo: Static Site
+- Repositório: `KINGBR2/vpn-7`
+- Branch: `main`
+- Build command: deixar vazio
+- Publish directory: `/`
 
 ## Próximas etapas
-1. Abrir o projeto em um ambiente macOS com Xcode.
-2. Configurar identificador do app, assinatura e Network Extension entitlement.
-3. Integrar uma implementação VPN mantida e revisada.
-4. Adicionar um serviço DNS confiável, com filtros configuráveis.
-5. Testar conexão, vazamentos, reconexão e consumo de bateria.
+1. Publicar e testar a interface no Safari do iPhone.
+2. Definir um provedor VPN confiável e uma arquitetura segura de integração.
+3. Implementar um backend/API para gerir configurações sem expor credenciais.
+4. Para uma VPN real no iPhone, integrar com um app nativo ou mecanismo compatível com iOS; um site sozinho não consegue criar um túnel VPN do sistema.
+5. Implementar DNS/filtros com transparência e testar vazamentos, privacidade e compatibilidade.
 
-## Limitação sobre anúncios
-Filtros DNS podem bloquear domínios de publicidade e rastreamento conhecidos, mas não garantem remover anúncios integrados ao conteúdo ou servidos pelo mesmo domínio — incluindo anúncios do Spotify.
+## Privacidade e anúncios
+Filtros DNS podem bloquear alguns domínios conhecidos de publicidade e rastreamento, mas não garantem remover anúncios integrados ao conteúdo ou servidos pelo mesmo domínio — incluindo anúncios do Spotify. Não usar servidores públicos desconhecidos para tráfego privado e nunca guardar chaves ou credenciais no repositório.
+
+## Estrutura
+- `index.html` — interface web responsiva.
+- `ios/VPN7/` — protótipo SwiftUI anterior, mantido como referência.
